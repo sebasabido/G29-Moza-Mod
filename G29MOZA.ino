@@ -2,16 +2,16 @@
 #include <Joystick.h>
 #include <SPI.h>
 
-// --- CONFIGURACIÓN DE PINES DEL VOLANTE G29 ---
-constexpr uint8_t PIN_CS = 4;   // Chip Select / Latch LEDs (Cable Azul)
-constexpr uint8_t PIN_PL = 10;  // Parallel Load botones (Cable Blanco)
+// --- G29 WHEEL PIN CONFIGURATION ---
+constexpr uint8_t PIN_CS = 4;   // Chip Select / LED Latch (Blue wire)
+constexpr uint8_t PIN_PL = 10;  // Buttons Parallel Load (White wire)
 
-/* CONEXIONES ARDUINO LEONARDO / PRO MICRO:
-   - Arduino Leonardo (Grande): Conector ICSP de 6 pines (MISO=1, SCK=3, MOSI=4)
+/* ARDUINO LEONARDO / PRO MICRO WIRING:
+   - Arduino Leonardo (Full-size): 6-pin ICSP header (MISO=1, SCK=3, MOSI=4)
    - Arduino Pro Micro: MISO=14, SCK=15, MOSI=16
 */
 
-// --- DESCRIPCIÓN DE DISPOSITIVO PARA SIMHUB (SIMHUB_1.4) ---
+// --- SIMHUB DEVICE DESCRIPTOR (SIMHUB_1.4) ---
 #define PROTOCOL_VERSION "SIMHUB_1.4"
 #define DEVICE_NAME "G29 Moza Mod"
 #define DEVICE_BRAND "Logitech DIY"
@@ -19,28 +19,28 @@ constexpr uint8_t PIN_PL = 10;  // Parallel Load botones (Cable Blanco)
 constexpr uint8_t DEVICE_AUTODETECT_ALLOWED = 1;
 constexpr uint8_t SCREEN_AND_LEDS_RELATION = 0;
 constexpr uint8_t DEVICE_TYPE_LEDS = 1;  // DEVICETYPE_LEDS
-constexpr uint8_t LED_COUNT = 10;        // 10 LEDs lógicos en SimHub (5 parejas simétricas reales)
+constexpr uint8_t LED_COUNT = 10;        // 10 logical LEDs in SimHub (5 physical symmetric pairs)
 
-// --- PARÁMETROS DE TEMPORIZACIÓN ---
+// --- TIMING PARAMETERS ---
 constexpr unsigned long SERIAL_BAUD = 115200;
-constexpr unsigned long POLL_INTERVAL_US = 4000;       // ~250 Hz lectura de botones y refresco LEDs
-constexpr unsigned long SERIAL_BYTE_TIMEOUT_MS = 20;   // Evita bloquear los botones si falta un byte
-constexpr unsigned long STARTUP_STEP_MS = 140;         // Velocidad del barrido inicial
+constexpr unsigned long POLL_INTERVAL_US = 4000;       // ~250 Hz button poll and LED refresh
+constexpr unsigned long SERIAL_BYTE_TIMEOUT_MS = 20;   // Prevents blocking buttons on incomplete frames
+constexpr unsigned long STARTUP_STEP_MS = 140;         // Startup LED sweep speed
 
 const SPISettings WHEEL_SPI_SETTINGS(500000, MSBFIRST, SPI_MODE0);
 
-// AutoSend desactivado (false) para mandar los 24 botones en 1 solo paquete USB HID
+// AutoSend disabled (false) to send all 24 buttons in a single USB HID report
 Joystick_ Joystick(
   JOYSTICK_DEFAULT_REPORT_ID,
   JOYSTICK_TYPE_GAMEPAD,
-  32, 0,                  // 32 botones
-  false, false, false,    // Sin ejes analógicos
+  32, 0,                  // 32 buttons
+  false, false, false,    // No analog axes
   false, false, false,
   false, false,
   false, false, false
 );
 
-// --- ESTADO DEL VOLANTE ---
+// --- WHEEL STATE ---
 uint8_t prevButtons[3] = {0, 0, 0};
 bool firstButtonRead = true;
 uint8_t currentLedMask = 0x00;
@@ -51,10 +51,10 @@ bool startupSweepActive = true;
 uint8_t startupStep = 0;
 unsigned long lastStartupStepMs = 0;
 
-// --- PARSER PROTOCOLO SIMHUB_1.4 ---
+// --- SIMHUB_1.4 PROTOCOL PARSER ---
 uint8_t headerFfCount = 0;
 
-// --- ID ÚNICO EN EEPROM (compatible con SimHub uniqueidprovider.h) ---
+// --- PERSISTENT UNIQUE ID IN EEPROM (matches SimHub uniqueidprovider.h) ---
 constexpr uint8_t UID_SIG1 = 0x55;
 constexpr uint8_t UID_SIG2 = 0x58;
 constexpr uint8_t UID_LEN = 20;
@@ -105,13 +105,13 @@ void handleSledsCommand() {
       return;
     }
     if ((r | g | b) > 0) {
-      // Mapeo simétrico de los 10 LEDs de SimHub (0..9) a los 5 bits físicos del G29 (0..4)
+      // Map SimHub LEDs (0..9) symmetrically onto G29 physical pairs (bits 0..4)
       uint8_t pairIdx = (i < 5) ? i : static_cast<uint8_t>(9 - i);
       newMask |= static_cast<uint8_t>(1U << pairIdx);
     }
   }
 
-  // Secuencia de validación SimHub: 0xFF, 0xFE, 0xFD
+  // SimHub trailing frame validation: 0xFF, 0xFE, 0xFD
   for (uint8_t i = 0; i < 3; i++) {
     uint8_t tail = 0;
     if (!readByteTimeout(tail) || tail != static_cast<uint8_t>(0xFF - i)) {
@@ -221,20 +221,20 @@ void updateStartupSweep(unsigned long nowMs) {
     return;
   }
 
-  // Solo apaga si el host cierra el puerto serie USB (DTR abajo),
-  // nunca por timeout mientras SimHub mantenga RPM fijas.
+  // Only turn LEDs off when USB CDC is closed (!Serial),
+  // never timeout while SimHub holds steady RPM values.
   if (currentLedMask != 0x00 && !Serial) {
     currentLedMask = 0x00;
   }
 }
 
 void pollWheel() {
-  // 1. Congelar estado actual de botones (pulso a PL)
+  // 1. Latch current button states (PL pulse)
   digitalWrite(PIN_PL, LOW);
   delayMicroseconds(5);
   digitalWrite(PIN_PL, HIGH);
 
-  // 2. Leer 3 bytes de botones (MISO) y enviar máscara de 5 bits de LEDs en el 3er byte (MOSI)
+  // 2. Read 3 button bytes (MISO) and shift out 5-bit LED mask in the 3rd byte (MOSI)
   SPI.beginTransaction(WHEEL_SPI_SETTINGS);
   digitalWrite(PIN_CS, LOW);
 
@@ -245,7 +245,7 @@ void pollWheel() {
   digitalWrite(PIN_CS, HIGH);
   SPI.endTransaction();
 
-  // 3. Enviar a Windows solo si cambió algún botón
+  // 3. Send HID state to Windows only when any button changed
   if (firstButtonRead || b1 != prevButtons[0] || b2 != prevButtons[1] || b3 != prevButtons[2]) {
     firstButtonRead = false;
     prevButtons[0] = b1;
