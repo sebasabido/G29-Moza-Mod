@@ -8,7 +8,7 @@ Convert a **Logitech G29** steering wheel rim into a standalone USB wheel (prima
 
 ## Mechanical Mounting & Wheelbase Compatibility
 
-- **Rear Metal / Weight Plate (Recommended):** Because the G29 wheel rim is fairly light and relies on a plastic rear shell, you should mount a **steel/iron backing plate** on the rear of the rim. This adds weight/solidity so the wheel doesn't feel hollow or fragile under Direct Drive torque, provides a rigid surface to mount a **MOZA Quick Release** or a **Simube Quick Release** cleanly, and helps enclose/cover the Arduino and wiring. *(Exact rear plate / enclosure dimensions and cover details will be added here alongside the wiring diagram).*
+- **Rear Metal / Weight Plate (Recommended):** Because the G29 wheel rim is fairly light and relies on a plastic rear shell, you should mount a **steel/iron backing plate** on the rear of the rim. This adds weight/solidity so the wheel doesn't feel hollow or fragile under Direct Drive torque, provides a rigid surface to mount a **MOZA Quick Release** or a **Simube Quick Release** cleanly, and helps enclose/cover the Arduino and wiring. *(Optional rear plate / enclosure dimensions and build photos can be added here).*
 - **MOZA Wheelbases (Primary Target):** MOZA bases do **not** require electrical contact pins on the Quick Release to enable Force Feedback, so mounting a MOZA Quick Release (or compatible aftermarket QR such as Simube) works right out of the box while buttons and LEDs run over USB.
 - **Other Quick Release Bases (Simucube, Simagic, etc.):** Open ecosystems that output Force Feedback without a proprietary QR handshake can use the same rear-plate + Quick Release setup and USB connection *(not directly tested here — primarily verified on MOZA)*.
 - **Fanatec Note:** Fanatec wheelbases disable Force Feedback unless they detect official Fanatec electronics over the shaft pins, so this mod will **not** produce FFB on Fanatec bases unless mounted through a **Fanatec Podium Hub** (or a compatible FFB-enabled hub/emulator such as Simube or SRM).
@@ -36,21 +36,21 @@ Both the sketch and the SimHub device expose **10 logical LEDs**: the Arduino mi
 - **Yellow Flag** blinking on the amber LEDs (`3..4` and `7..8`).
 - **Pit Limiter** blinking across all 10 LEDs.
 
-## Wiring & Soldering *(Work in Progress)*
+## Wiring & Pinout (G29 7-Pin Connector → Arduino)
 
-> ⚠️ **Note:** This section still needs photos/diagrams of the exact solder pads on the G29 wheel PCB and the full wire color mapping before making this repository public.
+The Logitech G29 steering wheel PCB uses a **7-pin harness** (`Pin 1` to `Pin 7`, starting from `Pin 1 = Black / GND`).
 
-Pins currently configured in `G29MOZA.ino`:
+> **Note:** Wire colors below match this specific G29 harness. If you use an aftermarket 7-pin replacement cable, verify the pin order (`Pin 1`–`Pin 7`) with a multimeter, as third-party cable colors can vary. Also note that **Arduino Pro Micro** boards (flashed as *Arduino Leonardo* in Arduino IDE) expose SPI on pins `14 / 16 / 15`, whereas a **full-size Arduino Leonardo** exposes the same SPI lines on the 6-pin **ICSP header**.
 
-| Signal | Arduino Leonardo | Arduino Pro Micro | Wire Color (This Build) | G29 PCB Solder Pad / Pin |
+| G29 Connector | Wire Color | Signal | Arduino Pro Micro *(Leonardo bootloader)* | Full-Size Arduino Leonardo |
 | :--- | :--- | :--- | :--- | :--- |
-| **CS** (LEDs Latch) | Pin `4` | Pin `4` | Blue | *TBD* |
-| **PL** (Buttons Parallel Load) | Pin `10` | Pin `10` | White | *TBD* |
-| **MISO** (Buttons Data) | ICSP Pin `1` | Pin `14` | *TBD* | *TBD* |
-| **SCK** (SPI Clock) | ICSP Pin `3` | Pin `15` | *TBD* | *TBD* |
-| **MOSI** (LEDs Data) | ICSP Pin `4` | Pin `16` | *TBD* | *TBD* |
-| **+5V** | `5V` | `VCC` | *TBD* | *TBD* |
-| **GND** | `GND` | `GND` | *TBD* | *TBD* |
+| **Pin 1** | Black | **GND** | `GND` | `GND` |
+| **Pin 2** | Yellow | **MISO** (Buttons Data) | Pin `14` | `ICSP Pin 1` |
+| **Pin 3** | White | **MOSI** (LEDs Data) | Pin `16` | `ICSP Pin 4` |
+| **Pin 4** | Orange | **SCK** (SPI Clock) | Pin `15` | `ICSP Pin 3` |
+| **Pin 5** | Grey | **CS** (LEDs Latch) | Pin `4` | Pin `4` |
+| **Pin 6** | Green | **PL** (Buttons Parallel Load) | Pin `10` | Pin `10` |
+| **Pin 7** | Red | **VCC (+5V)** | `VCC` (`5V`) | `5V` |
 
 ## Installation
 
