@@ -4,7 +4,14 @@
   <img src="thumbnail.png" alt="Logitech DIY G29 Moza Mod" width="280">
 </p>
 
-Convert a **Logitech G29** steering wheel rim into a standalone USB wheel (for example, to mount on a **Moza** wheelbase or any other Direct Drive base), keeping all **24 buttons/shifters** working as a native Windows USB HID gamepad and driving the **10 integrated RPM LEDs** directly from **SimHub** as a native device.
+Convert a **Logitech G29** steering wheel rim into a standalone USB wheel (primarily tested on a **MOZA** wheelbase, and usable on other Direct Drive bases whose Quick Release does not lock Force Feedback), keeping all **24 buttons/shifters** working as a native Windows USB HID gamepad and driving the **10 integrated RPM LEDs** directly from **SimHub** as a native device.
+
+## Mechanical Mounting & Wheelbase Compatibility
+
+- **Rear Metal / Weight Plate (Recommended):** Because the G29 wheel rim is fairly light and relies on a plastic rear shell, you should mount a **steel/iron backing plate** on the rear of the rim. This adds weight/solidity so the wheel doesn't feel hollow or fragile under Direct Drive torque, provides a rigid surface to bolt a standard **Quick Release (`6 × 70 mm PCD`)**, and helps enclose/cover the Arduino and wiring cleanly. *(Exact rear plate / enclosure dimensions and cover details will be added here alongside the wiring diagram).*
+- **MOZA Wheelbases (Primary Target):** MOZA bases do **not** require electrical contact pins on the Quick Release to enable Force Feedback, so mounting a standard MOZA / `6 × 70 mm` QR works right out of the box while buttons and LEDs run over USB.
+- **Other Quick Release Bases (Simucube, Simagic, etc.):** Open ecosystems that output Force Feedback without a proprietary QR handshake can use the same `6 × 70 mm` QR mechanical setup and USB connection *(not directly tested here — primarily verified on MOZA)*.
+- **Fanatec Note:** Fanatec wheelbases disable Force Feedback unless they detect official Fanatec electronics over the shaft pins, so this mod will **not** produce FFB on Fanatec bases unless mounted through a **Fanatec Podium Hub** (or a compatible FFB emulator).
 
 ## Included Files
 
