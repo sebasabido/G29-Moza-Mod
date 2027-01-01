@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="100%" role="img" aria-label="Logitech G29 7-pin harness to Arduino Pro Micro and Leonardo electrical wiring diagram">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0b0f17"/>
+    </linearGradient>
+    <pattern id="schemGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 800; fill: #f8fafc; }
+    .sub { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #94a3b8; }
+    .boxHdr { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; letter-spacing: 0.7px; }
+    .boxSub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; fill: #94a3b8; }
+    .pinNum { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: #e2e8f0; }
+    .sigTxt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; fill: #cbd5e1; }
+    .wireLbl { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 700; }
+    .ardPin { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; fill: #f8fafc; }
+    .noteTxt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #cbd5e1; }
+    .warnTxt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #fbbf24; }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="936" height="516" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="2" y="2" width="936" height="516" rx="14" fill="url(#schemGrid)" opacity="0.7"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Logitech G29 → Arduino Wiring Diagram</text>
+  <text x="32" y="58" class="sub">7-Pin Wheel Harness (exiting rim externally) → Protected External Arduino → USB HID + SimHub (10 LEDs)</text>
+  <line x1="28" y1="72" x2="912" y2="72" stroke="#1f2937" stroke-width="1.2"/>
+
+  <!-- Left Block: G29 Wheel PCB -->
+  <rect x="30" y="92" width="262" height="346" rx="10" fill="url(#panelBg)" stroke="#334155" stroke-width="1.4"/>
+  <text x="161" y="116" text-anchor="middle" class="boxHdr">G29 WHEEL HARNESS</text>
+  <text x="161" y="132" text-anchor="middle" class="boxSub">Stock 7-Pin Connector Order (Pin 1 → 7)</text>
+  <line x1="44" y1="142" x2="278" y2="142" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Pin Rows Left (y = 166, 206, 246, 286, 326, 366, 406) -->
+  <!-- Pin 1 -->
+  <rect x="44" y="152" width="52" height="26" rx="5" fill="#1e293b" stroke="#475569"/>
+  <text x="70" y="169" text-anchor="middle" class="pinNum">PIN 1</text>
+  <text x="106" y="169" class="sigTxt">GND (Ground)</text>
+  <circle cx="292" cy="165" r="5" fill="#111827" stroke="#94a3b8" stroke-width="2"/>
+
+  <!-- Pin 2 -->
+  <rect x="44" y="192" width="52" height="26" rx="5" fill="#1e293b" stroke="#475569"/>
+  <text x="70" y="209" text-anchor="middle" class="pinNum">PIN 2</text>
+  <text x="106" y="209" class="sigTxt">MISO (Buttons Data)</text>
+  <circle cx="292" cy="205" r="5" fill="#facc15"/>
+
+  <!-- Pin 3 -->
+  <rect x="44" y="232" width="52" height="26" rx="5" fill="#1e293b" stroke="#475569"/>
+  <text x="70" y="249" text-anchor="middle" class="pinNum">PIN 3</text>
+  <text x="106" y="249" class="sigTxt">MOSI (LEDs Data)</text>
+  <circle cx="292" cy="245" r="5" fill="#f8fafc"/>
+
+  <!-- Pin 4 -->
+  <rect x="44" y="272" width="52" height="26" rx="5" fill="#1e293b" stroke="#475569"/>
+  <text x="70" y="289" text-anchor="middle" class="pinNum">PIN 4</text>
+  <text x="106" y="289" class="sigTxt">SCK (SPI Clock)</text>
+  <circle cx="292" cy="285" r="5" fill="#fb923c"/>
+
+  <!-- Pin 5 -->
+  <rect x="44" y="312" width="52" height="26" rx="5" fill="#1e293b" stroke="#475569"/>
+  <text x="70" y="329" text-anchor="middle" class="pinNum">PIN 5</text>
+  <text x="106" y="329" class="sigTxt">CS (LEDs Latch)</text>
+  <circle cx="292" cy="325" r="5" fill="#9ca3af"/>
+
+  <!-- Pin 6 -->
+  <rect x="44" y="352" width="52" height="26" rx="5" fill="#1e293b" stroke="#475569"/>
+  <text x="70" y="369" text-anchor="middle" class="pinNum">PIN 6</text>
+  <text x="106" y="369" class="sigTxt">PL (Parallel Load)</text>
+  <circle cx="292" cy="365" r="5" fill="#22c55e"/>
+
+  <!-- Pin 7 -->
+  <rect x="44" y="392" width="52" height="26" rx="5" fill="#1e293b" stroke="#475569"/>
+  <text x="70" y="409" text-anchor="middle" class="pinNum">PIN 7</text>
+  <text x="106" y="409" class="sigTxt">+5V (VCC Power)</text>
+  <circle cx="292" cy="405" r="5" fill="#ef4444"/>
+
+  <!-- External Cable Sleeve Callout -->
+  <rect x="334" y="96" width="166" height="338" rx="10" fill="#0f172a" fill-opacity="0.45" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="417" y="116" text-anchor="middle" class="sub" style="fill:#cbd5e1;font-size:10.5px;">EXTERNAL HARNESS</text>
+  <text x="417" y="131" text-anchor="middle" class="sub" style="font-size:10px;">(Routed outside QR)</text>
+
+  <!-- Wires -->
+  <!-- Wire 1: Black (outer highlight + inner black) -->
+  <line x1="297" y1="165" x2="535" y2="165" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <line x1="297" y1="165" x2="535" y2="165" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <text x="417" y="157" text-anchor="middle" class="wireLbl" fill="#cbd5e1">BLACK — GND</text>
+
+  <!-- Wire 2: Yellow -->
+  <line x1="297" y1="205" x2="535" y2="205" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="417" y="197" text-anchor="middle" class="wireLbl" fill="#facc15">YELLOW — MISO</text>
+
+  <!-- Wire 3: White -->
+  <line x1="297" y1="245" x2="535" y2="245" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="417" y="237" text-anchor="middle" class="wireLbl" fill="#f8fafc">WHITE — MOSI</text>
+
+  <!-- Wire 4: Orange -->
+  <line x1="297" y1="285" x2="535" y2="285" stroke="#fb923c" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="417" y="277" text-anchor="middle" class="wireLbl" fill="#fb923c">ORANGE — SCK</text>
+
+  <!-- Wire 5: Grey -->
+  <line x1="297" y1="325" x2="535" y2="325" stroke="#9ca3af" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="417" y="317" text-anchor="middle" class="wireLbl" fill="#d1d5db">GREY — CS (Pin 4)</text>
+
+  <!-- Wire 6: Green -->
+  <line x1="297" y1="365" x2="535" y2="365" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="417" y="357" text-anchor="middle" class="wireLbl" fill="#4ade80">GREEN — PL (Pin 10)</text>
+
+  <!-- Wire 7: Red -->
+  <line x1="297" y1="405" x2="535" y2="405" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="417" y="397" text-anchor="middle" class="wireLbl" fill="#f87171">RED — +5V / VCC</text>
+
+  <!-- Right Block: External Protected Arduino -->
+  <rect x="540" y="92" width="370" height="346" rx="10" fill="url(#panelBg)" stroke="#00979d" stroke-width="1.6"/>
+  <text x="725" y="116" text-anchor="middle" class="boxHdr">ARDUINO (EXTERNAL ENCLOSURE)</text>
+  <text x="725" y="132" text-anchor="middle" class="boxSub">ATmega32U4 — Flashed as Arduino Leonardo</text>
+  <line x1="554" y1="142" x2="896" y2="142" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <text x="652" y="140" text-anchor="middle" class="sub" style="font-size:9.5px;fill:#64748b;"></text>
+
+  <!-- Arduino Pin Rows -->
+  <!-- Row 1 -->
+  <circle cx="540" cy="165" r="5" fill="#111827" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="556" y="152" width="160" height="26" rx="5" fill="#1e293b"/>
+  <text x="636" y="169" text-anchor="middle" class="ardPin">Pro Micro: GND</text>
+  <rect x="726" y="152" width="170" height="26" rx="5" fill="#172554"/>
+  <text x="811" y="169" text-anchor="middle" class="ardPin">Leonardo: GND</text>
+
+  <!-- Row 2 -->
+  <circle cx="540" cy="205" r="5" fill="#facc15"/>
+  <rect x="556" y="192" width="160" height="26" rx="5" fill="#1e293b"/>
+  <text x="636" y="209" text-anchor="middle" class="ardPin">Pro Micro: Pin 14</text>
+  <rect x="726" y="192" width="170" height="26" rx="5" fill="#172554"/>
+  <text x="811" y="209" text-anchor="middle" class="ardPin">Leonardo: ICSP Pin 1</text>
+
+  <!-- Row 3 -->
+  <circle cx="540" cy="245" r="5" fill="#f8fafc"/>
+  <rect x="556" y="232" width="160" height="26" rx="5" fill="#1e293b"/>
+  <text x="636" y="249" text-anchor="middle" class="ardPin">Pro Micro: Pin 16</text>
+  <rect x="726" y="232" width="170" height="26" rx="5" fill="#172554"/>
+  <text x="811" y="249" text-anchor="middle" class="ardPin">Leonardo: ICSP Pin 4</text>
+
+  <!-- Row 4 -->
+  <circle cx="540" cy="285" r="5" fill="#fb923c"/>
+  <rect x="556" y="272" width="160" height="26" rx="5" fill="#1e293b"/>
+  <text x="636" y="289" text-anchor="middle" class="ardPin">Pro Micro: Pin 15</text>
+  <rect x="726" y="272" width="170" height="26" rx="5" fill="#172554"/>
+  <text x="811" y="289" text-anchor="middle" class="ardPin">Leonardo: ICSP Pin 3</text>
+
+  <!-- Row 5 -->
+  <circle cx="540" cy="325" r="5" fill="#9ca3af"/>
+  <rect x="556" y="312" width="160" height="26" rx="5" fill="#1e293b"/>
+  <text x="636" y="329" text-anchor="middle" class="ardPin">Pro Micro: Pin 4</text>
+  <rect x="726" y="312" width="170" height="26" rx="5" fill="#172554"/>
+  <text x="811" y="329" text-anchor="middle" class="ardPin">Leonardo: Pin 4</text>
+
+  <!-- Row 6 -->
+  <circle cx="540" cy="365" r="5" fill="#22c55e"/>
+  <rect x="556" y="352" width="160" height="26" rx="5" fill="#1e293b"/>
+  <text x="636" y="369" text-anchor="middle" class="ardPin">Pro Micro: Pin 10</text>
+  <rect x="726" y="352" width="170" height="26" rx="5" fill="#172554"/>
+  <text x="811" y="369" text-anchor="middle" class="ardPin">Leonardo: Pin 10</text>
+
+  <!-- Row 7 -->
+  <circle cx="540" cy="405" r="5" fill="#ef4444"/>
+  <rect x="556" y="392" width="160" height="26" rx="5" fill="#1e293b"/>
+  <text x="636" y="409" text-anchor="middle" class="ardPin">Pro Micro: VCC (+5V)</text>
+  <rect x="726" y="392" width="170" height="26" rx="5" fill="#172554"/>
+  <text x="811" y="409" text-anchor="middle" class="ardPin">Leonardo: 5V</text>
+
+  <!-- Bottom Bar -->
+  <rect x="30" y="454" width="435" height="44" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="46" y="480" class="warnTxt">⚠ Aftermarket cables vary in color — verify Pin 1→7 with a multimeter.</text>
+
+  <rect x="480" y="454" width="430" height="44" rx="8" fill="#0f292e" stroke="#00979d" stroke-width="1"/>
+  <text x="695" y="480" text-anchor="middle" class="noteTxt" style="fill:#e0f2fe;font-weight:600;">USB to PC → 24 HID Buttons (250 Hz) + SimHub 10 LEDs (115200 baud)</text>
+</svg>
