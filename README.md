@@ -4,55 +4,55 @@
   <img src="thumbnail.png" alt="Logitech DIY G29 Moza Mod" width="280">
 </p>
 
-Conversión de un aro **Logitech G29** para utilizarlo de forma independiente por USB (por ejemplo, adaptado a una base **Moza** u otra base Direct Drive), manteniendo operativos sus **24 botones/levas** como gamepad HID en Windows y sus **10 LEDs** integrados controlados directamente desde **SimHub** como dispositivo nativo.
+Convert a **Logitech G29** steering wheel rim into a standalone USB wheel (for example, to mount on a **Moza** wheelbase or any other Direct Drive base), keeping all **24 buttons/shifters** working as a native Windows USB HID gamepad and driving the **10 integrated RPM LEDs** directly from **SimHub** as a native device.
 
-## Archivos incluidos
+## Included Files
 
-| Archivo | Descripción |
+| File | Description |
 | :--- | :--- |
-| `G29MOZA.ino` | Sketch para Arduino Leonardo / Pro Micro (24 botones HID + protocolo serie `SIMHUB_1.4` a `115200` baud y barrido inicial al conectar). |
-| `G29_Moza_Mod.shdp` | Paquete de dispositivo instalable para **SimHub** (`>= 9.13.15`) con miniatura integrada y perfil por defecto (`Default Profile`) ya configurado para 10 LEDs. |
-| `thumbnail.png` | Imagen transparente del volante utilizada como miniatura del dispositivo. |
+| `G29MOZA.ino` | Sketch for Arduino Leonardo / Pro Micro (24 HID buttons + `SIMHUB_1.4` serial protocol at `115200` baud + startup LED sweep). |
+| `G29_Moza_Mod.shdp` | Installable **SimHub** (`>= 9.13.15`) device definition package with embedded wheel thumbnail and pre-configured `Default Profile` for 10 LEDs. |
+| `thumbnail.png` | Transparent wheel render used as the device thumbnail. |
 
-## Cómo funcionan los 10 LEDs del G29
+## How the 10 G29 LEDs Work
 
-Físicamente, la placa del aro G29 conecta los **10 LEDs** en **5 parejas simétricas** cableadas al 3.er byte SPI (`MOSI`):
+On the stock G29 wheel PCB, the **10 physical LEDs** are wired as **5 symmetrical pairs** driven by the 3rd SPI output byte (`MOSI`):
 
-- `Bit 0` (`0x01`): LEDs `1` y `10` (verdes exteriores)
-- `Bit 1` (`0x02`): LEDs `2` y `9` (verdes interiores)
-- `Bit 2` (`0x04`): LEDs `3` y `8` (ámbar exteriores)
-- `Bit 3` (`0x08`): LEDs `4` y `7` (naranjas interiores)
-- `Bit 4` (`0x10`): LEDs `5` y `6` (rojos centrales)
+- `Bit 0` (`0x01`): LEDs `1` & `10` (outer greens)
+- `Bit 1` (`0x02`): LEDs `2` & `9` (inner greens)
+- `Bit 2` (`0x04`): LEDs `3` & `8` (outer ambers)
+- `Bit 3` (`0x08`): LEDs `4` & `7` (inner oranges)
+- `Bit 4` (`0x10`): LEDs `5` & `6` (center reds)
 
-Tanto el sketch como el dispositivo en SimHub trabajan con **10 LEDs lógicos**: el Arduino mapea simétricamente los LEDs `1..10` sobre las 5 parejas físicas y el perfil por defecto en SimHub incluye:
-- **RPMs simétricos (`70%` – `100%`)** de verde a rojo desde los extremos hacia el centro, con parpadeo de redline a `200 ms` (estable incluso a 10 FPS en SimHub Free).
-- **Bandera amarilla** parpadeante sobre los LEDs ámbar (`3..4` y `7..8`).
-- **Limitador de pit lane** parpadeante en los 10 LEDs.
+Both the sketch and the SimHub device expose **10 logical LEDs**: the Arduino mirrors LEDs `1..10` symmetrically onto the 5 hardware pairs, and the included `Default Profile` provides:
+- **Symmetrical RPMs (`70%` – `100%`)** sweeping green-to-red from the outside inward, with a clean `200 ms` redline blink (smooth even at SimHub Free's 10 FPS cap).
+- **Yellow Flag** blinking on the amber LEDs (`3..4` and `7..8`).
+- **Pit Limiter** blinking across all 10 LEDs.
 
-## Cableado y soldadura *(pendiente de completar)*
+## Wiring & Soldering *(Work in Progress)*
 
-> ⚠️ **Nota:** Esta sección está pendiente de completar con la foto/esquema exacto de los puntos de soldadura en la placa del G29 y el código de colores completo de los cables antes de hacer público el repositorio.
+> ⚠️ **Note:** This section still needs photos/diagrams of the exact solder pads on the G29 wheel PCB and the full wire color mapping before making this repository public.
 
-Pines configurados actualmente en `G29MOZA.ino`:
+Pins currently configured in `G29MOZA.ino`:
 
-| Señal | Arduino Leonardo | Arduino Pro Micro | Cable en este montaje | Punto en PCB G29 |
+| Signal | Arduino Leonardo | Arduino Pro Micro | Wire Color (This Build) | G29 PCB Solder Pad / Pin |
 | :--- | :--- | :--- | :--- | :--- |
-| **CS** (Latch LEDs) | Pin `4` | Pin `4` | Azul | *Por documentar* |
-| **PL** (Parallel Load botones) | Pin `10` | Pin `10` | Blanco | *Por documentar* |
-| **MISO** (Datos botones) | ICSP Pin `1` | Pin `14` | *Por documentar* | *Por documentar* |
-| **SCK** (Reloj SPI) | ICSP Pin `3` | Pin `15` | *Por documentar* | *Por documentar* |
-| **MOSI** (Datos LEDs) | ICSP Pin `4` | Pin `16` | *Por documentar* | *Por documentar* |
-| **+5V** | `5V` | `VCC` | *Por documentar* | *Por documentar* |
-| **GND** | `GND` | `GND` | *Por documentar* | *Por documentar* |
+| **CS** (LEDs Latch) | Pin `4` | Pin `4` | Blue | *TBD* |
+| **PL** (Buttons Parallel Load) | Pin `10` | Pin `10` | White | *TBD* |
+| **MISO** (Buttons Data) | ICSP Pin `1` | Pin `14` | *TBD* | *TBD* |
+| **SCK** (SPI Clock) | ICSP Pin `3` | Pin `15` | *TBD* | *TBD* |
+| **MOSI** (LEDs Data) | ICSP Pin `4` | Pin `16` | *TBD* | *TBD* |
+| **+5V** | `5V` | `VCC` | *TBD* | *TBD* |
+| **GND** | `GND` | `GND` | *TBD* | *TBD* |
 
-## Instalación
+## Installation
 
-1. **Instalar la librería `Joystick` en Arduino IDE:**
-   - Necesitas [`ArduinoJoystickLibrary`](https://github.com/MHeironimus/ArduinoJoystickLibrary) (también viene incluida en SimHub dentro de `SimHub\_Addons\Arduino\Libraries\Joystick`).
-2. **Subir el firmware al Arduino:**
-   - Abre `G29MOZA.ino` en Arduino IDE.
-   - Selecciona tu placa (**Arduino Leonardo** o Pro Micro) y el puerto COM, y súbelo.
-   - Al terminar, el volante hará un barrido de comprobación en las 5 parejas de LEDs.
-3. **Instalar el dispositivo en SimHub:**
-   - Abre `G29_Moza_Mod.shdp` con **SimHub** (`9.13.15` o superior) o añádelo desde **Devices → Add new device**.
-   - El dispositivo aparece como **Logitech DIY G29 Moza Mod** con detección automática por USB para **Arduino Leonardo** (`VID 0x2341`, `PID 0x8036`). *(Si usas Arduino Pro Micro u otro clon con distinto PID, ajusta el VID/PID en "Device definition authoring tools" o añade el dispositivo manualmente y selecciona el puerto COM).*
+1. **Install the `Joystick` library in Arduino IDE:**
+   - Requires [`ArduinoJoystickLibrary`](https://github.com/MHeironimus/ArduinoJoystickLibrary) (also bundled with SimHub under `SimHub\_Addons\Arduino\Libraries\Joystick`).
+2. **Upload the firmware to your Arduino:**
+   - Open `G29MOZA.ino` in Arduino IDE.
+   - Select your board (**Arduino Leonardo** or Pro Micro) and COM port, then click **Upload**.
+   - Once powered on via USB, the wheel performs a quick startup sweep across all 5 LED pairs.
+3. **Install the SimHub device:**
+   - Double-click `G29_Moza_Mod.shdp` (requires **SimHub** `9.13.15` or newer) or add it from **Devices → Add new device**.
+   - It will appear as **Logitech DIY G29 Moza Mod** with automatic USB detection for **Arduino Leonardo** (`VID 0x2341`, `PID 0x8036`). *(If you are using an Arduino Pro Micro or another clone with a different PID, update the VID/PID under "Device definition authoring tools" or add the device manually and pick its COM port).*
