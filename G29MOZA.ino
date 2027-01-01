@@ -3,12 +3,17 @@
 #include <SPI.h>
 
 // --- G29 WHEEL PIN CONFIGURATION ---
-constexpr uint8_t PIN_CS = 4;   // Chip Select / LED Latch (Blue wire)
-constexpr uint8_t PIN_PL = 10;  // Buttons Parallel Load (White wire)
+constexpr uint8_t PIN_CS = 4;   // Chip Select / LED Latch (G29 Pin 5 - Grey wire)
+constexpr uint8_t PIN_PL = 10;  // Buttons Parallel Load (G29 Pin 6 - Green wire)
 
-/* ARDUINO LEONARDO / PRO MICRO WIRING:
-   - Arduino Leonardo (Full-size): 6-pin ICSP header (MISO=1, SCK=3, MOSI=4)
-   - Arduino Pro Micro: MISO=14, SCK=15, MOSI=16
+/* G29 7-PIN HARNESS -> ARDUINO CONNECTIONS:
+   Pin 1 (Black)  -> GND
+   Pin 2 (Yellow) -> MISO (Pro Micro: 14 | Full-size Leonardo: ICSP Pin 1)
+   Pin 3 (White)  -> MOSI (Pro Micro: 16 | Full-size Leonardo: ICSP Pin 4)
+   Pin 4 (Orange) -> SCK  (Pro Micro: 15 | Full-size Leonardo: ICSP Pin 3)
+   Pin 5 (Grey)   -> CS   (Pin 4)
+   Pin 6 (Green)  -> PL   (Pin 10)
+   Pin 7 (Red)    -> VCC  (+5V)
 */
 
 // --- SIMHUB DEVICE DESCRIPTOR (SIMHUB_1.4) ---
